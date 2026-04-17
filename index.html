@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Father of Modern Management | Peter Drucker | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --b2-color: #2c9c6e;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        
+        .reading-section {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            border-right: 1px solid #e6edf4;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.02);
+        }
+        
+        .quiz-section {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #e9edf2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        h1 i { color: #2c7da0; font-size: 1.6rem; }
+        .subtitle {
+            font-size: 0.75rem;
+            font-style: italic;
+            color: #5b7a9a;
+            margin-bottom: 0.25rem;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            color: #1f5068;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.5rem 0 1rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        
+        p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .para-with-drop {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1.25rem;
+        }
+        .para-label {
+            font-weight: 800;
+            font-size: 1rem;
+            background: #eef2f9;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            flex-shrink: 0;
+            color: #1f3e48;
+        }
+        .para-content { flex: 1; }
+        
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            max-width: 100%;
+            text-align: left;
+            padding: 6px 12px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            transition: 0.1s;
+            margin-bottom: 8px;
+            display: inline-block;
+            cursor: pointer;
+            line-height: 1.4;
+            white-space: normal;
+            word-break: break-word;
+        }
+        .drop-slot-passage.drag-over { background: #e0f0e8; border-color: var(--b2-color); }
+        .drop-slot-passage.filled { background: #e6f4ea; border: 2px solid var(--b2-color); color: #1f5e3a; cursor: grab; }
+        .drop-slot-passage.filled:active { cursor: grabbing; }
+        
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid var(--b2-color);
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            user-select: none;
+            transition: 0.1s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .heading-drag:active { cursor: grabbing; }
+        .heading-drag.dragging { opacity: 0.4; }
+        
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+        }
+        .tf-table td {
+            padding: 10px 6px;
+            border-bottom: 1px solid #e9edf2;
+            vertical-align: top;
+            font-size: 0.75rem;
+        }
+        .tf-table td:first-child { font-weight: 600; width: 65%; }
+        .tf-table select {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.7rem;
+        }
+        .exp-tf-row {
+            margin-top: 6px;
+            font-size: 0.65rem;
+            background: #fef7e0;
+            border-radius: 12px;
+            padding: 6px 8px;
+            display: none;
+        }
+        .exp-tf-row.show { display: block; }
+        .choice-group {
+            margin: 1rem 0;
+            background: #fefaf5;
+            padding: 12px;
+            border-radius: 20px;
+        }
+        .choice-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 20px;
+            margin-bottom: 8px;
+            background: white;
+            padding: 5px 14px;
+            border-radius: 40px;
+            border: 1px solid #dee4ec;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .choice-label input {
+            margin-right: 4px;
+            transform: scale(1);
+            cursor: pointer;
+        }
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+        }
+        .btn-submit:hover { background: #1f5e7e; transform: translateY(-1px); }
+        .btn-submit:disabled { background: #b9cfdf; cursor: not-allowed; transform: none; }
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-area span { font-size: 0.85rem; font-weight: 500; }
+        #scoreDisplay {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .reset-quiz:hover { background: #e6edf4; }
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show { display: block; }
+        @media (max-width: 950px) {
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+            body { overflow: auto; height: auto; }
+            .dashboard { height: auto; }
+        }
+        @media (max-width: 600px) {
+            .heading-drag { white-space: normal; }
+            .drop-slot-passage { min-width: 150px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-chalkboard-user"></i> Father of modern management</h1>
+            <div class="subtitle">Peter Drucker's legacy and the evolution of management thinking</div>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 6 paragraphs (A-F)</span>
+            </div>
+        </div>
+
+        <!-- Paragraph A -->
+        <div class="para-with-drop" id="para-A">
+            <div class="para-label">A</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="14" id="drop-14"></span>
+                <p><strong>A.</strong> It's been said that Peter Drucker invented the discipline of management. Before he wrote his first book on the topic, he knew of only two companies in the world with management development programs. Ten years after the book's publication, 3,000 companies were teaching the subject. Widely considered as the father of "modern management," he wrote 39 books and countless scholarly and popular articles exploring how humans are organized in all sectors of society — business, government and the nonprofit world. His writings have predicted many of the major developments of the late twentieth century, including privatization and decentralization; the rise of Japan to a world economic power; the decisive importance of marketing; and the emergence of the information society with its necessity of lifelong learning.</p>
+            </div>
+        </div>
+        <!-- Paragraph B -->
+        <div class="para-with-drop" id="para-B">
+            <div class="para-label">B</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="15" id="drop-15"></span>
+                <p><strong>B.</strong> Drucker has said that writing is the foundation of everything he does. In 1937, he published his first book, which was written in Europe. <em>The End of Economic Man: A Study of the New Totalitarianism</em> examined the spiritual and social origins of fascism. In 1940, before the United States entered World War II, he wrote <em>The Future of Industrial Man</em>, in which he presented his social vision for the postwar world. In 1943, General Motors asked Drucker to study its management practices. Drucker accepted and spent 18 months researching and writing the 1945 book, <em>Concept of the Corporation</em>.</p>
+            </div>
+        </div>
+        <!-- Paragraph C -->
+        <div class="para-with-drop" id="para-C">
+            <div class="para-label">C</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="16" id="drop-16"></span>
+                <p><strong>C.</strong> The concepts Drucker introduced in the 1940s and 1950s have endured. In 1954, Drucker wrote his first book that taught people how to manage. Titled <em>The Practice of Management</em>, it introduced the concept of "management by objectives". Management by objectives requires managers to establish goals for their subordinates and devise means of measuring results. Workers are then left alone to perform as they will and measure their performance. Drucker wrote, "It is not possible to be effective unless one first decides what one wants to accomplish." He went on to explain that every worker must be given the tools "to appraise himself, rather than be appraised and controlled from the outside." Management by objectives has become an accepted business concept and is probably Drucker's most important contribution. Drucker issued challenges to junior, middle and senior management: 'The very term "middle management" is becoming meaningless [as some] will have to learn how to work with people over whom they have no direct line control, to work transnationally, and to create, maintain, and run systems — none of which are traditionally middle management tasks.' "It is top management that faces the challenge of setting directions for the enterprise, of managing the fundamentals."</p>
+            </div>
+        </div>
+        <!-- Paragraph D -->
+        <div class="para-with-drop" id="para-D">
+            <div class="para-label">D</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="17" id="drop-17"></span>
+                <p><strong>D.</strong> Drucker interviewed executives and workers, visited plants, and attended board meetings. While the book focused on General Motors, Drucker went on to discuss the industrial corporation as a social institution and economic policy in the postwar era. He introduced previously unknown concepts such as cooperation between labor and management, decentralization of management, and viewing workers as resources rather than costs. Drucker saw people as a resource, and considered that they would be more able to satisfy customers if they had more involvement in their jobs and gained some satisfaction from doing them. Drucker claimed that an industrial society allows people to realize their dreams of personal achievement and equal opportunity — the need to manage business by balancing a variety of needs and goals, rather than subordinating an institution to a single value. This concept of management by objectives forms the keynote of his 1954 landmark <em>The Practice of Management</em>. He referred to decentralization as 'a system of local self government, in which central management tells division managers what to do, but not how to do it.' The young executives are given the freedom to make decisions — and mistakes — and learn from the experience. Top leaders at General Motors disliked the book and discouraged their executives from reading it. Many other American executives criticized <em>Concept</em> for its challenge to management authority.</p>
+            </div>
+        </div>
+        <!-- Paragraph E -->
+        <div class="para-with-drop" id="para-E">
+            <div class="para-label">E</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="18" id="drop-18"></span>
+                <p><strong>E.</strong> Drucker wasn't immune to criticism. <em>The Wall Street Journal</em> researched several of his lectures in 1987 and reported that he was sometimes loose with facts. Drucker was off the mark, for example, when he told an audience that English was the official language for all employees at Japan's Mitsui trading company. And he was known for his prescience. Given the recent involvement of the US government with financial companies, he was probably correct in his forecast when he anticipated, for instance, that the nation's financial center would shift from New York to Washington. Others maintain that one of Drucker's core concepts — "management by objectives" — is flawed and has never really been proven to work effectively. Specifically, critics say that the system is difficult to implement, and that companies often wind up overemphasizing control, as opposed to fostering creativity, to meet their goals. Drucker didn't shy away from controversy, either.</p>
+            </div>
+        </div>
+        <!-- Paragraph F -->
+        <div class="para-with-drop" id="para-F">
+            <div class="para-label">F</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="19" id="drop-19"></span>
+                <p><strong>F.</strong> Throughout his career, Drucker expanded his position that management was "a liberal art" and he infused his management advice with interdisciplinary lessons including history, sociology, psychology, philosophy, culture and religion. He also strongly believed that all institutions, including those in the private sector, had a responsibility for the whole society. "The fact is," Drucker wrote in 1973, "that in modern society there is no other leadership group but managers. If the managers of our major institutions, especially in business, do not take responsibility for the common good, no one else can or will." In his books, lectures and interviews, the emergence of knowledge workers is only one of the demographic changes Drucker warns businesses to prepare for. Others include a decreasing birth rate in developed countries, a shift in population from rural to urban centers, shifts in distribution of disposable income and global competitiveness. Drucker believes these changes will have a tremendous impact on business. Drucker held a profound skepticism of macroeconomic theory and contended that economists of all schools fail to explain significant aspects of modern economies. Business "gurus" have come and gone during the last 50 years, but Drucker's message continues to inspire managers. During the 1990s, Drucker wrote about social, political and economic changes of the "postcapitalist" era, which he says are as profound as those of the industrial revolution. In <em>Managing for the Future: The 1990s and Beyond</em> (1992), Drucker discussed the emergence of the "knowledge worker" — whose resources include specialized learning or competency rather than land, labor or other forms of capital.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ==================== CORRECT ANSWERS ====================
+    const correctMap = {
+        q14: "v", q15: "iii", q16: "ix", q17: "i", q18: "viii", q19: "vii",
+        q20: "NOT GIVEN", q21: "TRUE", q22: "FALSE", q23: "FALSE",
+        mc24_25: ["A","D"],   // two letters for Q24-25
+        mc26_27: ["A","D"]    // two letters for Q26-27
+    };
+
+    const headingsList = [
+        { numeral: "i", text: "i Introducing new management concepts to postwar era" },
+        { numeral: "ii", text: "ii Ideas that stood the test of time" },
+        { numeral: "iii", text: "iii Early publications" },
+        { numeral: "iv", text: "iv Shifting the focus of management in modern manufactures" },
+        { numeral: "v", text: "v Thinker and scholar with world-wide popularity" },
+        { numeral: "vi", text: "vi Drucker's concepts are flawed" },
+        { numeral: "vii", text: "vii The changing role of employees in management" },
+        { numeral: "viii", text: "viii Find fault with Drucker" },
+        { numeral: "ix", text: "ix Iconic view of \"management by objectives\"" }
+    ];
+
+    let user = {
+        q14:"", q15:"", q16:"", q17:"", q18:"", q19:"",
+        q20:"", q21:"", q22:"", q23:"",
+        mc24_25: [],
+        mc26_27: []
+    };
+    let submitted = false;
+    let dragHeadingNumeral = null;
+
+    // Drag & drop helpers
+    function onDragStart(e) {
+        const card = e.target.closest('.heading-drag');
+        if(card) {
+            dragHeadingNumeral = card.getAttribute('data-heading-num');
+            e.dataTransfer.setData("text/plain", dragHeadingNumeral);
+            card.classList.add('dragging');
+            return;
+        }
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot && dropSlot.classList.contains('filled')) {
+            const paraId = dropSlot.getAttribute('data-para');
+            const headingNum = user[`q${paraId}`];
+            if(headingNum) {
+                dragHeadingNumeral = headingNum;
+                e.dataTransfer.setData("text/plain", headingNum);
+                e.target.classList.add('dragging');
+            }
+        }
+    }
+    function onDragEnd(e) {
+        const card = e.target.closest('.heading-drag');
+        if(card) card.classList.remove('dragging');
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot) dropSlot.classList.remove('dragging');
+        dragHeadingNumeral = null;
+    }
+    function onDragOver(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot) dropSlot.classList.add('drag-over');
+        const container = e.target.closest('#drag-headings-container');
+        if(container) e.preventDefault();
+    }
+    function onDragLeave(e) {
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot) dropSlot.classList.remove('drag-over');
+    }
+    function addHeadingCardToList(numeral) {
+        const container = document.getElementById('drag-headings-container');
+        if(!container) return;
+        if(container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return;
+        const headingData = headingsList.find(h => h.numeral === numeral);
+        if(!headingData) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-heading-num', numeral);
+        card.textContent = headingData.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if(!container) return;
+        container.innerHTML = '';
+        const usedNumerals = [];
+        for(let i=14;i<=19;i++) if(user[`q${i}`]) usedNumerals.push(user[`q${i}`]);
+        headingsList.forEach(h => {
+            if(!usedNumerals.includes(h.numeral)) {
+                const card = document.createElement('div');
+                card.className = 'heading-drag';
+                card.setAttribute('draggable', 'true');
+                card.setAttribute('data-heading-num', h.numeral);
+                card.textContent = h.text;
+                card.addEventListener('dragstart', onDragStart);
+                card.addEventListener('dragend', onDragEnd);
+                container.appendChild(card);
+            }
+        });
+    }
+    function onDrop(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot) {
+            dropSlot.classList.remove('drag-over');
+            const newNumeral = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if(!newNumeral) return;
+            const paraId = dropSlot.getAttribute('data-para');
+            const oldNumeral = user[`q${paraId}`];
+            if(oldNumeral === newNumeral) return;
+            if(oldNumeral && oldNumeral !== "") addHeadingCardToList(oldNumeral);
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNumeral}"]`);
+            if(draggedCard && draggedCard.parentNode) draggedCard.remove();
+            user[`q${paraId}`] = newNumeral;
+            const fullText = headingsList.find(h => h.numeral === newNumeral)?.text || newNumeral;
+            dropSlot.innerHTML = fullText;
+            dropSlot.classList.add('filled');
+            dropSlot.setAttribute('draggable', 'true');
+            return;
+        }
+        const container = e.target.closest('#drag-headings-container');
+        if(container) {
+            const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if(!headingNum) return;
+            let paraToClear = null;
+            for(let i=14;i<=19;i++) if(user[`q${i}`] === headingNum) { paraToClear = i; break; }
+            if(paraToClear) {
+                user[`q${paraToClear}`] = "";
+                const slot = document.getElementById(`drop-${paraToClear}`);
+                if(slot) {
+                    slot.innerHTML = `<strong>${paraToClear}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+                addHeadingCardToList(headingNum);
+            }
+        }
+    }
+    function attachSlotEvents() {
+        document.querySelectorAll('.drop-slot-passage').forEach(slot => {
+            slot.removeEventListener('dragover', onDragOver);
+            slot.removeEventListener('dragleave', onDragLeave);
+            slot.removeEventListener('drop', onDrop);
+            slot.removeEventListener('dragstart', onDragStart);
+            slot.removeEventListener('dragend', onDragEnd);
+            slot.addEventListener('dragover', onDragOver);
+            slot.addEventListener('dragleave', onDragLeave);
+            slot.addEventListener('drop', onDrop);
+            slot.addEventListener('dragstart', onDragStart);
+            slot.addEventListener('dragend', onDragEnd);
+        });
+        const headingsContainer = document.getElementById('drag-headings-container');
+        if(headingsContainer) {
+            headingsContainer.addEventListener('dragover', (e) => e.preventDefault());
+            headingsContainer.addEventListener('drop', onDrop);
+        }
+    }
+
+    // Detailed TF explanations based on passage
+    function getDetailedTFExplanation(qNum) {
+        if(qNum === 20) return `📖 <strong>Explanation:</strong> The passage never states that Drucker believed employees should enjoy the same status as employers. He discusses self-appraisal, treating workers as resources, but equal status is not mentioned. → <strong>NOT GIVEN</strong>.`;
+        if(qNum === 21) return `📖 <strong>Explanation:</strong> Paragraph C explicitly states: "middle management tasks will have to learn how to work with people over whom they have no direct line control, to work transnationally..." → This matches "companies become more complicated and run business globally." → <strong>TRUE</strong>.`;
+        if(qNum === 22) return `📖 <strong>Explanation:</strong> Paragraph F: "Drucker held a profound skepticism of macroeconomic theory and contended that economists of all schools fail to explain significant aspects of modern economies." He does NOT support economists; he is skeptical. → <strong>FALSE</strong>.`;
+        if(qNum === 23) return `📖 <strong>Explanation:</strong> Paragraph C: "The concepts Drucker introduced in the 1940s and 1950s have endured." Also paragraph F says his message continues to inspire managers. → They are NOT out of date. → <strong>FALSE</strong>.`;
+        return "";
+    }
+    
+    function getHeadingExplanation(paraNum) {
+        const map = {14:"Para A: worldwide influence, predictions → heading v",15:"Para B: early publications (1937,1940,1945) → iii",16:"Para C: MBO, enduring concepts → ix",17:"Para D: postwar concepts, decentralization, labor cooperation → i",18:"Para E: criticism, factual errors, MBO flaws → viii",19:"Para F: knowledge workers, changing role, liberal art → vii"};
+        return map[paraNum] || "Refer to passage.";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if(!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–19 (Matching Headings)</div><div style="margin-bottom:8px; font-size:0.7rem;"><i class="fas fa-hand-pointer"></i> Drag headings onto paragraphs. Drag from a paragraph back to the list to remove.</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        
+        // Updated TRUE/FALSE/NOT GIVEN section with exact IELTS instruction
+        let tfHtml = `<div class="quiz-card"><div class="section-title">✅ Questions 20–23</div>
+        <div style="font-size:0.75rem; background:#eef2fa; padding:10px; border-radius:16px; margin-bottom:14px; line-height:1.4;">
+        <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in Reading Passage 2?<br>
+        In boxes 20-23 on your answer sheet, write:<br>
+        <strong>TRUE</strong> if the statement is true<br>
+        <strong>FALSE</strong> if the statement is false<br>
+        <strong>NOT GIVEN</strong> if the information is not given in the passage 2.
+        </div>
+        <table class="tf-table"><tbody>`;
+        
+        const statements = [
+            { num:20, text:"Drucker believed the employees should enjoy the same status as the employers in a company." },
+            { num:21, text:"middle management tasks will change since companies become more complicated and run business globally." },
+            { num:22, text:"Drucker strongly support that economists of schools have resources to explain the problems of modem economies at least in a macroeconomics scope." },
+            { num:23, text:"Drucker's ideas proposed half a century ago are out of date in modem days." }
+        ];
+        
+        statements.forEach(s => {
+            tfHtml += `<tr id="tf-row-${s.num}">
+                <td><strong>${s.num}.</strong> ${s.text}</td>
+                <td><select id="tf-${s.num}" data-q="${s.num}" ${submitted ? 'disabled' : ''}>
+                    <option value="">-- Select --</option>
+                    <option value="TRUE" ${user[`q${s.num}`] === "TRUE" ? 'selected' : ''}>TRUE</option>
+                    <option value="FALSE" ${user[`q${s.num}`] === "FALSE" ? 'selected' : ''}>FALSE</option>
+                    <option value="NOT GIVEN" ${user[`q${s.num}`] === "NOT GIVEN" ? 'selected' : ''}>NOT GIVEN</option>
+                </select></td>
+            </tr>
+            <tr id="exp-row-${s.num}" style="display:none;"><td colspan="2"><div class="exp-tf-row" id="exp-tf-${s.num}"></div></td></tr>`;
+        });
+        tfHtml += `</tbody></table></div>`;
+        
+        let mcHtml = `<div class="quiz-card"><div class="section-title">🔢 Questions 24–25 (Choose TWO letters)</div>
+        <div style="font-size:0.75rem; margin-bottom:8px;">Which TWO of the following are true of Drucker's views?</div>
+        <div class="choice-group" id="mc-24-25-group">`;
+        const opts24 = ["A. Managers should be responsible for the common good of the whole society.", "B. Young executives should be given chances to start from low level jobs.", "C. More emphasis should be laid on fostering the development of the union.", "D. Management should facilitate workers with tools of self-appraisal instead of controlling them from the outside.", "E. management should go beyond an isolate discipline as to incorporate ideas with many subjects."];
+        opts24.forEach((opt, idx) => {
+            const letter = String.fromCharCode(65+idx);
+            const checked = user.mc24_25.includes(letter);
+            mcHtml += `<label class="choice-label"><input type="checkbox" value="${letter}" ${submitted ? 'disabled' : ''} ${checked ? 'checked' : ''}> ${opt}</label>`;
+        });
+        mcHtml += `<div id="exp-mc1" class="explanation-box"></div></div>`;
+        
+        mcHtml += `<div class="quiz-card"><div class="section-title">🔢 Questions 26–27 (Choose TWO letters)</div>
+        <div style="font-size:0.75rem; margin-bottom:8px;">Which TWO of the following are mentioned in the passage as criticisms to Drucker and his views?</div>
+        <div class="choice-group" id="mc-26-27-group">`;
+        const opts26 = ["A. He did not show enough respect to Japanese employees when he said English was the official language for all employees at Japan's Mitsui trading company.", "B. His lectures are too broad and lack of being precise and accurate about the facts.", "C. His concepts helped corporate executives but not average workers.", "D. His ideas are sometimes impractical and result in opposite outcomes.", "E. He was overstating the case for knowledge workers when warning businesses to get prepared."];
+        opts26.forEach((opt, idx) => {
+            const letter = String.fromCharCode(65+idx);
+            const checked = user.mc26_27.includes(letter);
+            mcHtml += `<label class="choice-label"><input type="checkbox" value="${letter}" ${submitted ? 'disabled' : ''} ${checked ? 'checked' : ''}> ${opt}</label>`;
+        });
+        mcHtml += `<div id="exp-mc2" class="explanation-box"></div></div>`;
+        
+        container.innerHTML = headingsHtml + tfHtml + mcHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        
+        rebuildHeadingsContainer();
+        for(let i=14;i<=19;i++) {
+            const slot = document.getElementById(`drop-${i}`);
+            if(slot) {
+                if(user[`q${i}`]) {
+                    const fullText = headingsList.find(h => h.numeral === user[`q${i}`])?.text || user[`q${i}`];
+                    slot.innerHTML = fullText;
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                } else {
+                    slot.innerHTML = `<strong>${i}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+            }
+        }
+        attachSlotEvents();
+        
+        if(!submitted) {
+            for(let i=20;i<=23;i++) document.getElementById(`tf-${i}`)?.addEventListener('change', (e) => { user[`q${i}`] = e.target.value; });
+            const mcGroup1 = document.getElementById('mc-24-25-group');
+            if(mcGroup1) mcGroup1.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    let selected = Array.from(mcGroup1.querySelectorAll('input:checked')).map(c => c.value);
+                    if(selected.length > 2) { cb.checked = false; selected = selected.filter(v => v !== cb.value); }
+                    user.mc24_25 = selected;
+                });
+            });
+            const mcGroup2 = document.getElementById('mc-26-27-group');
+            if(mcGroup2) mcGroup2.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    let selected = Array.from(mcGroup2.querySelectorAll('input:checked')).map(c => c.value);
+                    if(selected.length > 2) { cb.checked = false; selected = selected.filter(v => v !== cb.value); }
+                    user.mc26_27 = selected;
+                });
+            });
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+    
+    function evaluateQuiz() {
+        submitted = true;
+        let total = 0;
+        // Headings 14-19
+        for(let i=14;i<=19;i++) {
+            const isCorrect = (user[`q${i}`] === correctMap[`q${i}`]);
+            if(isCorrect) total++;
+            const expDiv = document.createElement('div'); expDiv.className = 'explanation-box show';
+            expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${user[`q${i}`] || '(none)'} | Correct: ${correctMap[`q${i}`]}<br>📖 ${getHeadingExplanation(i)}`;
+            const slotParent = document.getElementById(`drop-${i}`)?.parentElement;
+            if(slotParent && !slotParent.querySelector(`.exp-heading-${i}`)) { expDiv.classList.add(`exp-heading-${i}`); slotParent.appendChild(expDiv); }
+            else { const old = slotParent?.querySelector(`.exp-heading-${i}`); if(old) old.remove(); slotParent?.appendChild(expDiv); }
+        }
+        // TF 20-23
+        for(let i=20;i<=23;i++) {
+            const isCorrect = (user[`q${i}`] === correctMap[`q${i}`]);
+            if(isCorrect) total++;
+            const expRow = document.getElementById(`exp-row-${i}`);
+            const expDiv = document.getElementById(`exp-tf-${i}`);
+            if(expRow && expDiv) {
+                expRow.style.display = 'table-row';
+                expDiv.classList.add('show');
+                expDiv.innerHTML = `<strong>${isCorrect ? '✓ Correct' : '✗ Incorrect'}</strong> (Your: ${user[`q${i}`] || 'none'} | Correct: ${correctMap[`q${i}`]})<br>${getDetailedTFExplanation(i)}`;
+            }
+        }
+        // MC 24-25
+        const mc1Correct = correctMap.mc24_25;
+        const user24_25 = user.mc24_25.slice().sort();
+        const mc1Ok = (user24_25.length === 2 && user24_25[0] === mc1Correct[0] && user24_25[1] === mc1Correct[1]);
+        if(mc1Ok) total += 2;
+        const exp1 = document.getElementById('exp-mc1');
+        if(exp1) { exp1.classList.add('show'); exp1.innerHTML = `<strong>24-25: ${mc1Ok ? '✓ Correct' : '✗ Incorrect'}</strong><br>Your choices: ${user24_25.join(',') || 'none'} | Correct: A and D.<br><br>✅ A (common good, para F), ✅ D (self-appraisal, para C). ❌ B not mentioned, ❌ C union not discussed, ❌ E interdisciplinary but not the primary match; A and D are directly stated.`; }
+        // MC 26-27
+        const mc2Correct = correctMap.mc26_27;
+        const user26_27 = user.mc26_27.slice().sort();
+        const mc2Ok = (user26_27.length === 2 && user26_27[0] === mc2Correct[0] && user26_27[1] === mc2Correct[1]);
+        if(mc2Ok) total += 2;
+        const exp2 = document.getElementById('exp-mc2');
+        if(exp2) { exp2.classList.add('show'); exp2.innerHTML = `<strong>26-27: ${mc2Ok ? '✓ Correct' : '✗ Incorrect'}</strong><br>Your: ${user26_27.join(',') || 'none'} | Correct: A and D.<br><br>📖 A (Mitsui English comment, para E), D (impractical / overemphasizing control, para E). B is not exactly stated (lectures sometimes loose with facts, but not 'too broad'), C not mentioned, E not stated.`; }
+        
+        document.getElementById('scoreDisplay').innerText = `${total} / 14`;
+        document.querySelectorAll('select, input, .heading-drag, .drop-slot-passage').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false'));
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+    }
+    
+    function resetAll() {
+        user = { q14:"",q15:"",q16:"",q17:"",q18:"",q19:"", q20:"",q21:"",q22:"",q23:"", mc24_25:[], mc26_27:[] };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 14";
+    }
+    
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
